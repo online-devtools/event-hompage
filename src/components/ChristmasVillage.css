@@ -1,0 +1,35 @@
+.village {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateY(3.5%) scale(1.08);
+  pointer-events: none;
+}
+
+.village img, .village svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.village img {
+  object-fit: cover;
+  filter: blur(clamp(2px, 0.25vw, 5px)) brightness(0.62);
+}
+
+.village circle {
+  opacity: 0.32;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .village circle {
+    animation: twinkle 3.6s ease-in-out infinite;
+  }
+  .village circle:nth-child(odd) { animation-duration: 4.7s; }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.12; }
+  45% { opacity: 0.86; }
+}

@@ -1,32 +1,42 @@
 .page {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  background: #0b1a2e;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  padding: 12px;
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate; /* keeps the village (z-index -1) above this background */
+  overflow: hidden;
+  background: linear-gradient(#050c18, #0b1a2e 55%, #1c1426);
   color: #f5f0e6;
+  text-shadow: 0 0 6px #000;
 }
 
-.tree {
+.top {
+  align-self: start;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 16px;
+}
+
+h1 {
   margin: 0;
-  color: #7fd18b;
-  font-family: 'D2Coding', Consolas, monospace;
-  font-size: clamp(0.8rem, 3.5vw, 1.4rem);
-  line-height: 1.15;
+  font-size: 1.5rem;
 }
-
-.orn {
-  animation: twinkle 2s ease-in-out infinite;
+@media (max-width: 560px) {
+  h1 { width: 100%; text-align: center; font-size: 1.2rem; }
+  .top .usagi { font-size: 1rem; }
 }
-.gold { color: #ffd84d; }
-.red { color: #ff5a5a; }
-.blue { color: #5ab0ff; }
-.yellow { color: #fff2a8; }
-
-@keyframes twinkle {
-  50% { opacity: 0.25; }
+.top button {
+  font-size: 13px;
+  background: #081121cc;
+  border: 1px solid #ffffff40;
+}
+@media (prefers-reduced-motion: reduce) {
+  .top .usagi.on { animation: none; }
 }
 
 .usagi {
