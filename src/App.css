@@ -1,56 +1,39 @@
 .page {
   min-height: 100dvh;
   display: grid;
-  grid-template-rows: auto 1fr;
   justify-items: center;
-  padding: 12px;
+  align-content: center;
+  gap: 12px;
+  padding: 8px 0 16px;
   box-sizing: border-box;
-  position: relative;
-  isolation: isolate; /* keeps the village (z-index -1) above this background */
-  overflow: hidden;
-  background: linear-gradient(#050c18, #0b1a2e 55%, #1c1426);
+  background: #050a18;
   color: #f5f0e6;
-  text-shadow: 0 0 6px #000;
 }
 
-.top {
-  align-self: start;
+.greeting {
+  width: min(100%, 768px, max(240px, calc((100dvh - 80px) * 0.8)));
+}
+
+.greeting img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.controls {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 6px 16px;
+  gap: 10px;
 }
 
-h1 {
-  margin: 0;
-  font-size: 1.5rem;
-}
-@media (max-width: 560px) {
-  h1 { width: 100%; text-align: center; font-size: 1.2rem; }
-  .top .usagi { font-size: 1rem; }
-}
-.top button {
+.controls button {
   font-size: 13px;
-  background: #081121cc;
+  min-height: 44px;
+  background: #0e192e;
   border: 1px solid #ffffff40;
 }
-@media (prefers-reduced-motion: reduce) {
-  .top .usagi.on { animation: none; }
-}
 
-.usagi {
-  margin: 0;
-  color: #ffd84d;
-  font-size: 1.5rem;
-}
-/* 2 beats of the BGM (0.36s each) */
-.usagi.on {
-  animation: bounce 0.72s ease-in-out infinite;
-}
-
-@keyframes bounce {
-  50% { transform: translateY(-0.5rem); }
+.controls button:hover {
+  border-color: #ffcf71;
 }
 
 button {
