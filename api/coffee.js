@@ -34,10 +34,10 @@ export function drawHandler(req, res, secret, ip, environment) {
     return timingSafeEqual(Buffer.from(sign(token.slice(0, 22))), Buffer.from(token.slice(23)))
   }
   const won = id => {
-    // Reject the incomplete final group of 1,000 to avoid modulo bias.
+    // Reject the incomplete final group of 100 to avoid modulo bias.
     for (let i = 0; ; i++) {
       const n = mac(`result:${id}:${i}`).readUInt32BE()
-      if (n < 4294967000) return n % 1000 === 0
+      if (n < 4_294_967_200) return n % 100 === 0
     }
   }
   const proof = req.headers['x-coffee-code']

@@ -22,6 +22,13 @@ it('does not consume a draw on GET and restores the first result after changing 
   expect(request('10.0.0.88', { cookie }).data).toEqual(first.data)
 })
 
+it('wins on one of the 100 equally likely outcomes', () => {
+  // With the fixed test key these samples end in 799, 100 and 101.
+  expect(request('10.0.0.62').data.winner).toBe(false)
+  expect(request('10.0.0.59').data.winner).toBe(true)
+  expect(request('10.0.0.4').data.winner).toBe(false)
+})
+
 it('ignores cookies from an older build without accepting its winning codes', () => {
   const first = request('10.0.0.88')
   const cookie = first['Set-Cookie'].split(';')[0]
