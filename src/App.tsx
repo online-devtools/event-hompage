@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { SajuModal } from './components/SajuModal'
 import './App.css'
 
 // Jingle Bells chorus (public domain, 1857) as [frequency Hz, beats].
@@ -16,6 +17,7 @@ export default function App() {
   const ctx = useRef<AudioContext>()
   const timer = useRef(0)
   const [playing, setPlaying] = useState(false)
+  const [sajuOpen, setSajuOpen] = useState(false)
 
   // ponytail: oscillator, not a recording; swap in an <audio> mp3 if a real one turns up
   const start = () => {
@@ -78,7 +80,11 @@ export default function App() {
         <button type="button" onClick={playing ? stop : start}>
           {playing ? '🔇 BGM 끄기' : '🎵 BGM 켜기'}
         </button>
+        <button type="button" onClick={() => setSajuOpen(true)}>
+          🔮 2027 신년사주
+        </button>
       </div>
+      <SajuModal open={sajuOpen} onClose={() => setSajuOpen(false)} />
     </main>
   )
 }

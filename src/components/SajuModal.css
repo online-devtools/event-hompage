@@ -1,0 +1,168 @@
+.saju {
+  width: min(92vw, 560px);
+  max-height: 88dvh;
+  padding: 20px 22px;
+  border: 1px solid #ffd84d55;
+  border-radius: 16px;
+  background: #0b1424f2;
+  color: #f5f0e6;
+  text-shadow: none;
+}
+.saju::backdrop {
+  background: #000a;
+}
+
+.saju h2 {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+  color: #ffd84d;
+}
+.saju h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  color: #ffd84d;
+}
+.saju p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.saju-close {
+  float: right;
+  padding: 2px 10px;
+  background: transparent;
+  font-size: 1rem;
+}
+
+.saju form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px 14px;
+}
+.saju label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+}
+.saju .saju-check {
+  flex-direction: row;
+  align-items: center;
+}
+.saju input[type='date'],
+.saju input[type='time'] {
+  padding: 6px 8px;
+  border: 1px solid #ffffff40;
+  border-radius: 8px;
+  background: #101c30;
+  color: inherit;
+  font: inherit;
+  color-scheme: dark;
+}
+
+.saju-error {
+  margin-top: 10px !important;
+  color: #ff8a8a;
+}
+
+.saju-result {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+.saju-result section {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #ffffff0d;
+}
+.saju-result ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  line-height: 1.6;
+}
+
+.saju-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+.saju-pillars div {
+  display: grid;
+  gap: 2px;
+  padding: 8px 0;
+  border-radius: 10px;
+  background: #ffffff10;
+}
+.saju-pillars strong {
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+}
+.saju-pillars span,
+.saju-pillars small {
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.saju .saju-elements {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+}
+.saju-elements li {
+  display: grid;
+  grid-template-columns: 4.5em 1fr 1.5em;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+.saju-elements i {
+  height: 8px;
+  min-width: 2px;
+  border-radius: 4px;
+}
+.saju-elements b {
+  text-align: right;
+}
+.el0 { background: #4caf50; }
+.el1 { background: #ff5a5a; }
+.el2 { background: #e0b83a; }
+.el3 { background: #d8dde6; }
+.el4 { background: #3b82d6; }
+
+.saju-months {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+  height: 90px;
+  margin: 8px 0 10px;
+  padding: 0;
+  list-style: none;
+}
+.saju-months li {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.65rem;
+}
+.saju-months i {
+  width: 70%;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(#ffd84d, #c0392b);
+}
+.saju .saju-notes {
+  list-style: none;
+  padding: 0;
+  font-size: 0.85rem;
+}
+.saju-notes b {
+  color: #ffd84d;
+}
+
+.saju-note {
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
