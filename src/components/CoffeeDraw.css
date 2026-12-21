@@ -5,7 +5,9 @@
 }
 
 .coffee {
-  width: min(85vw, 360px);
+  width: min(100vw - 32px, 360px);
+  max-height: calc(100dvh - 40px);
+  overscroll-behavior: contain;
   padding: 24px;
   box-sizing: border-box;
   text-align: center;
@@ -22,12 +24,15 @@
   top: 4px;
   right: 4px;
   padding: 10px;
+  min-width: 44px;
+  min-height: 44px;
   background: transparent;
 }
-.coffee h2 { margin: 10px 0 0; }
+.coffee h2 { margin: 16px 0 0; font-size: 20px; }
+.coffee > p { color: #ccd5e4; margin: 8px 0; }
 .coffee strong { font-size: 17px; color: #ffda87; }
-.coffee > div { margin: 24px 0; }
-.coffee small { display: block; color: #bdcadf; line-height: 1.6; }
+.coffee > div { margin-top: 24px; }
+.coffee > div button { width: 100%; min-height: 48px; font-size: 16px; }
 .coffee code {
   display: block;
   padding: 12px;

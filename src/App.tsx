@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { SajuModal } from './components/SajuModal'
 import { CoffeeDraw } from './components/CoffeeDraw'
+import { FriendsParade } from './components/FriendsParade'
 import './App.css'
 
 // Jingle Bells chorus (public domain, 1857) as [frequency Hz, beats].
@@ -65,7 +66,8 @@ export default function App() {
 
   return (
     <main className="page" aria-label="Merry Christmas 2026">
-      <picture className="greeting">
+      <div className="greeting">
+      <picture>
         <source
           media="(prefers-reduced-motion: reduce)"
           srcSet={`${import.meta.env.BASE_URL}usagi-sleigh.png`}
@@ -77,6 +79,8 @@ export default function App() {
           alt="폭죽이 터지는 서울 밤하늘을 산타 썰매가 지나가고 천천히 회전하는 우사기 트리 아래 선물이 쌓입니다. Merry Christmas and happy new year - 이규훈 -"
         />
       </picture>
+      <FriendsParade />
+      </div>
       <div className="controls">
         <button type="button" onClick={playing ? stop : start}>
           {playing ? '🔇 BGM 끄기' : '🎵 BGM 켜기'}

@@ -50,7 +50,7 @@ export function CoffeeDraw() {
       <dialog ref={dialog} className="coffee" aria-labelledby="coffee-title">
         <form method="dialog"><button aria-label="닫기">✕</button></form>
         <h2 id="coffee-title">☕ 아메리카노 뽑기</h2>
-        <p>당첨 확률 0.1% · 이벤트 기간 중 1회</p>
+        <p>1회만 참여가능해요</p>
         <div aria-live="polite">
           {error ? <p>{error}</p> : busy ? <p>결과를 확인하고 있어요…</p>
             : result?.played ? (
@@ -80,7 +80,6 @@ export function CoffeeDraw() {
               </button>
             )}
         </div>
-        <small>같은 공인 IP를 쓰는 분들은 결과를 공유해요. 이 브라우저에는 참여 확인용 쿠키가 저장됩니다.</small>
       </dialog>
     </>
   )

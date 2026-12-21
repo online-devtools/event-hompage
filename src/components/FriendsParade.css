@@ -1,0 +1,7 @@
+.friends-parade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
