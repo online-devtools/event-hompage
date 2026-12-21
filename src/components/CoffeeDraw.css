@@ -1,0 +1,38 @@
+.controls .coffee-button, .coffee > div button {
+  background: #ffda87;
+  color: #301a0c;
+  font-weight: 700;
+}
+
+.coffee {
+  width: min(85vw, 360px);
+  padding: 24px;
+  box-sizing: border-box;
+  text-align: center;
+  border: 1px solid #ffd98c66;
+  border-radius: 18px;
+  background: #0c182c;
+  color: #fff4dc;
+  font-size: 14px;
+}
+
+.coffee::backdrop { background: #020611cc; }
+.coffee form button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 10px;
+  background: transparent;
+}
+.coffee h2 { margin: 10px 0 0; }
+.coffee strong { font-size: 17px; color: #ffda87; }
+.coffee > div { margin: 24px 0; }
+.coffee small { display: block; color: #bdcadf; line-height: 1.6; }
+.coffee code {
+  display: block;
+  padding: 12px;
+  margin-bottom: 14px;
+  background: #050a18;
+  overflow-wrap: anywhere;
+  user-select: all;
+}

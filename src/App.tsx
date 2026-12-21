@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { SajuModal } from './components/SajuModal'
+import { CoffeeDraw } from './components/CoffeeDraw'
 import './App.css'
 
 // Jingle Bells chorus (public domain, 1857) as [frequency Hz, beats].
@@ -83,6 +84,7 @@ export default function App() {
         <button type="button" onClick={() => setSajuOpen(true)}>
           🔮 2027 신년사주
         </button>
+        <CoffeeDraw />
       </div>
       <SajuModal open={sajuOpen} onClose={() => setSajuOpen(false)} />
     </main>
