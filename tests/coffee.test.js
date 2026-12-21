@@ -22,6 +22,14 @@ it('does not consume a draw on GET and restores the first result after changing 
   expect(request('10.0.0.88', { cookie }).data).toEqual(first.data)
 })
 
+it('ignores cookies from an older build without accepting its winning codes', () => {
+  const first = request('10.0.0.88')
+  const cookie = first['Set-Cookie'].split(';')[0]
+  const nextKey = key + '-new'
+  expect(request('10.0.0.88', { cookie }, 'GET', nextKey).data).toEqual({ played: false })
+  expect(request('10.0.0.88', { 'x-coffee-code': first.data.code }, 'POST', nextKey).data.valid).toBe(false)
+})
+
 it('keeps a single ticket for retries, shared IPs and IPv6 privacy addresses', () => {
   const ticket = ip => request(ip)['Set-Cookie']
   expect(ticket('10.0.0.88')).toEqual(ticket('::ffff:10.0.0.88'))

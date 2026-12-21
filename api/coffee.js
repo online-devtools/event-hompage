@@ -1,5 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { isIP, SocketAddress } from 'node:net'
+import { join } from 'node:path'
 
 function network(ip) {
   if (isIP(ip) === 4) return ip
@@ -44,7 +46,7 @@ export function drawHandler(req, res, secret, ip, environment) {
   }
 
   const local = environment === 'local'
-  const name = local ? 'coffee-local' : '__Host-coffee-2026'
+  const name = local ? 'coffee-local' : '__Host-coffee-2026-' + mac('cookie-name').subarray(0, 8).toString('hex')
   const cookie = req.headers.cookie?.split(/;\s*/).find(c => c.startsWith(name + '='))
   let token = cookie?.slice(name.length + 1)
   if (cookie && !valid(token)) return send(403, {})
@@ -60,6 +62,8 @@ export function drawHandler(req, res, secret, ip, environment) {
   return send(200, { played: true, winner, code: winner ? token : undefined })
 }
 
+let buildKey
 export default function coffee(req, res) {
-  drawHandler(req, res, process.env.COFFEE_DRAW_SECRET, req.headers['x-vercel-forwarded-for'], process.env.VERCEL_ENV || 'production')
+  buildKey ??= readFileSync(join(process.cwd(), 'server/coffee.key'))
+  drawHandler(req, res, buildKey, req.headers['x-vercel-forwarded-for'], process.env.VERCEL_ENV || 'production')
 }
