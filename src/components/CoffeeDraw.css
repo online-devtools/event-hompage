@@ -33,11 +33,3 @@
 .coffee strong { font-size: 17px; color: #ffda87; }
 .coffee > div { margin-top: 24px; }
 .coffee > div button { width: 100%; min-height: 48px; font-size: 16px; }
-.coffee code {
-  display: block;
-  padding: 12px;
-  margin-bottom: 14px;
-  background: #050a18;
-  overflow-wrap: anywhere;
-  user-select: all;
-}

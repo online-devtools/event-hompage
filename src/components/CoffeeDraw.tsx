@@ -1,14 +1,13 @@
 import { useRef, useState } from 'react'
 import './CoffeeDraw.css'
 
-type Result = { played: boolean; winner?: boolean; code?: string }
+type Result = { played: boolean; winner?: boolean }
 
 export function CoffeeDraw() {
   const dialog = useRef<HTMLDialogElement>(null)
   const [result, setResult] = useState<Result>()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const [copyLabel, setCopyLabel] = useState('당첨 코드 복사')
 
   async function request(draw: boolean) {
     if (busy) return
@@ -54,24 +53,10 @@ export function CoffeeDraw() {
         <div aria-live="polite">
           {error ? <p>{error}</p> : busy ? <p>결과를 확인하고 있어요…</p>
             : result?.played ? (
-              result.winner && result.code ? (
+              result.winner ? (
                 <>
                   <strong>아메리카노에 당첨됐어요!</strong>
-                  <p>당첨 코드를 복사해 운영자에게 전달해 주세요.</p>
-                  <code>{result.code}</code>
-                  <button
-                    type="button"
-                    onClick={async () => {
-                      try {
-                        await navigator.clipboard.writeText(result.code!)
-                        setCopyLabel('복사 완료')
-                      } catch {
-                        setCopyLabel('위 코드를 직접 선택해 복사해 주세요')
-                      }
-                    }}
-                  >
-                    {copyLabel}
-                  </button>
+                  <p>당첨 화면을 운영자한테 보내주세요.</p>
                 </>
               ) : <strong>아쉽지만 이번에는 꽝이에요.</strong>
             ) : (
